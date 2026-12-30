@@ -676,9 +676,14 @@
           </h1>
 
           <p
-            class="hero-stagger text-xs sm:text-sm uppercase tracking-widestPlus text-muted font-medium"
+            class="hero-stagger text-xs sm:text-sm uppercase tracking-widestPlus text-muted font-medium leading-relaxed"
           >
-            Lloyd Macklin Vallejos Geolin & Kathleen Yap Amaya
+            <span class="block">Lloyd Macklin Vallejos Geolin</span>
+            <span
+              class="block text-sunflower font-serif italic text-base sm:text-lg normal-case my-0.5"
+              >&</span
+            >
+            <span class="block">Kathleen Yap Amaya</span>
           </p>
 
           <p
@@ -1377,8 +1382,8 @@
                   class="block text-xs uppercase tracking-widest text-espresso/80 font-medium mb-2"
                   >Will You Be Joining Us? *</span
                 >
-                <div class="grid grid-cols-2 gap-3">
-                  <label class="cursor-pointer">
+                <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                  <label class="cursor-pointer block h-full">
                     <input
                       type="radio"
                       name="att"
@@ -1387,12 +1392,12 @@
                       class="peer sr-only"
                     />
                     <div
-                      class="p-3.5 rounded-xl border border-sunflower/30 bg-cream/60 text-center text-xs sm:text-sm font-medium text-muted peer-checked:bg-sunflower peer-checked:text-buttercream peer-checked:border-sunflower transition-all"
+                      class="h-full min-h-[50px] px-2.5 py-3 flex items-center justify-center rounded-xl border border-sunflower/30 bg-cream/60 text-center text-xs sm:text-sm font-medium leading-tight text-muted peer-checked:bg-sunflower peer-checked:text-buttercream peer-checked:border-sunflower transition-all"
                     >
                       Joyfully Accept
                     </div>
                   </label>
-                  <label class="cursor-pointer">
+                  <label class="cursor-pointer block h-full">
                     <input
                       type="radio"
                       name="att"
@@ -1400,50 +1405,66 @@
                       class="peer sr-only"
                     />
                     <div
-                      class="p-3.5 rounded-xl border border-sunflower/30 bg-cream/60 text-center text-xs sm:text-sm font-medium text-muted peer-checked:bg-espresso peer-checked:text-butter peer-checked:border-espresso transition-all"
+                      class="h-full min-h-[50px] px-2.5 py-3 flex items-center justify-center rounded-xl border border-sunflower/30 bg-cream/60 text-center text-xs sm:text-sm font-medium leading-tight text-muted peer-checked:bg-espresso peer-checked:text-butter peer-checked:border-espresso transition-all"
                     >
                       Regretfully Decline
                     </div>
                   </label>
                 </div>
               </div>
+
               <div
                 id="guest-details-fields"
-                class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+                class="space-y-2 transition-opacity"
               >
-                <div>
-                  <label
-                    for="guest-count"
-                    class="block text-xs uppercase tracking-widest text-espresso/80 font-medium mb-2"
-                    >Guests (including you)</label
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    class="text-xs uppercase tracking-widest text-espresso/80 font-medium"
+                    >Seats Reserved</span
                   >
-                  <select
-                    id="guest-count"
-                    class="w-full px-4 py-3 rounded-xl bg-cream border border-sunflower/25 text-sm focus:outline-none focus:border-sunflower"
+                  <span
+                    id="seat-label"
+                    class="font-serif italic text-sm text-sunflowerDark"
+                    >Just me (1 seat)</span
                   >
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                  </select>
                 </div>
-                <div>
-                  <label
-                    for="guest-meal"
-                    class="block text-xs uppercase tracking-widest text-espresso/80 font-medium mb-2"
-                    >Meal Preference</label
+                <input type="hidden" id="guest-count" value="1" />
+                <div class="grid grid-cols-4 gap-2 sm:gap-2.5">
+                  <button
+                    type="button"
+                    data-seats="1"
+                    data-seat-label="Just me (1 seat)"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower bg-sunflower text-buttercream text-sm font-semibold transition-all cursor-pointer"
                   >
-                  <select
-                    id="guest-meal"
-                    class="w-full px-4 py-3 rounded-xl bg-cream border border-sunflower/25 text-sm focus:outline-none focus:border-sunflower"
+                    1
+                  </button>
+                  <button
+                    type="button"
+                    data-seats="2"
+                    data-seat-label="Party of 2"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
                   >
-                    <option>Chicken</option>
-                    <option>Beef</option>
-                    <option>Fish</option>
-                    <option>Vegetarian</option>
-                  </select>
+                    2
+                  </button>
+                  <button
+                    type="button"
+                    data-seats="3"
+                    data-seat-label="Party of 3"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
+                  >
+                    3
+                  </button>
+                  <button
+                    type="button"
+                    data-seats="4"
+                    data-seat-label="Party of 4"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
+                  >
+                    4
+                  </button>
                 </div>
               </div>
+
               <p
                 id="rsvp-msg"
                 class="text-xs text-sunflowerDark min-h-[1.2em]"
@@ -1994,7 +2015,7 @@
             }, 2000);
           });
 
-        // Gallery: GSAP Automatic 3D Coverflow Carousel (Stock photos + smooth fast auto-play)
+        // Gallery: GSAP Automatic 3D Coverflow Carousel
         const GALLERY = [
           "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
           "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85",
@@ -2279,13 +2300,40 @@
         };
         window.saveDoc = (col, data) => run("save", { col, ...data });
 
+        // Seat selector buttons
+        const seatInput = document.getElementById("guest-count");
+        const seatLabel = document.getElementById("seat-label");
+        const seatBtns = document.querySelectorAll(".seat-btn");
+
+        function setSeats(value) {
+          seatInput.value = String(value);
+          seatBtns.forEach((b) => {
+            const active = b.dataset.seats === String(value);
+            b.classList.toggle("bg-sunflower", active);
+            b.classList.toggle("border-sunflower", active);
+            b.classList.toggle("text-buttercream", active);
+            b.classList.toggle("font-semibold", active);
+            b.classList.toggle("bg-cream/60", !active);
+            b.classList.toggle("border-sunflower/30", !active);
+            b.classList.toggle("text-espresso", !active);
+            b.classList.toggle("font-medium", !active);
+            if (active && seatLabel) {
+              seatLabel.textContent = b.dataset.seatLabel;
+            }
+          });
+        }
+
+        seatBtns.forEach((btn) => {
+          btn.addEventListener("click", () => setSeats(btn.dataset.seats));
+        });
+
         // RSVP
         const rsvpForm = document.getElementById("rsvp-form");
         const detailsFields = document.getElementById("guest-details-fields");
         document.querySelectorAll('input[name="att"]').forEach((r) => {
           r.addEventListener("change", () => {
             const off = r.value === "no";
-            detailsFields.style.opacity = off ? "0.45" : "1";
+            detailsFields.style.opacity = off ? "0.4" : "1";
             detailsFields.style.pointerEvents = off ? "none" : "auto";
           });
         });
@@ -2314,8 +2362,7 @@
               name: name.slice(0, 80),
               email: email.slice(0, 120),
               attending: yes,
-              guests: yes ? +document.getElementById("guest-count").value : 0,
-              meal: yes ? document.getElementById("guest-meal").value : "",
+              guests: yes ? +seatInput.value : 0,
             });
             rsvpForm.classList.add("hidden");
             document.getElementById("confirm-title").textContent = yes
@@ -2337,6 +2384,9 @@
           .getElementById("reset-rsvp-btn")
           .addEventListener("click", () => {
             rsvpForm.reset();
+            setSeats(1);
+            detailsFields.style.opacity = "1";
+            detailsFields.style.pointerEvents = "auto";
             document.getElementById("rsvp-msg").textContent = "";
             document
               .getElementById("rsvp-confirmation")
