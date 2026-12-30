@@ -885,7 +885,7 @@
             id="cfPrev"
             aria-label="Previous photo"
           >
-            &#8592;
+            ←
           </button>
           <div class="cf-dots" id="cfDots"></div>
           <button
@@ -894,7 +894,7 @@
             id="cfNext"
             aria-label="Next photo"
           >
-            &#8594;
+            →
           </button>
         </div>
 
@@ -2261,16 +2261,21 @@
           if (e.target === modal) closeVenue();
         });
 
-        // Apps Script backend
-        const run = (fn, arg) =>
-          new Promise((ok, no) => {
-            if (!window.google?.script)
-              return no(new Error("Open through Apps Script web app"));
-            google.script.run
-              .withSuccessHandler(ok)
-              .withFailureHandler(no)
-              [fn](arg);
+        // Apps Script backend (fetch API for GitHub Pages)
+        const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+        const run = async (fn, arg) => {
+          if (fn === "messages") {
+            const res = await fetch(SCRIPT_URL);
+            return res.json();
+          }
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(arg),
           });
+          return res.json();
+        };
         window.saveDoc = (col, data) => run("save", { col, ...data });
 
         // RSVP
