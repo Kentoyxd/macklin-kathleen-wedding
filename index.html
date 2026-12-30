@@ -1429,7 +1429,7 @@
                   >
                 </div>
                 <input type="hidden" id="guest-count" value="1" />
-                <div class="grid grid-cols-4 gap-2 sm:gap-2.5">
+                <div class="grid grid-cols-5 gap-2">
                   <button
                     type="button"
                     data-seats="1"
@@ -1461,6 +1461,54 @@
                     class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
                   >
                     4
+                  </button>
+                  <button
+                    type="button"
+                    data-seats="5"
+                    data-seat-label="Party of 5"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
+                  >
+                    5
+                  </button>
+                  <button
+                    type="button"
+                    data-seats="6"
+                    data-seat-label="Party of 6"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
+                  >
+                    6
+                  </button>
+                  <button
+                    type="button"
+                    data-seats="7"
+                    data-seat-label="Party of 7"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
+                  >
+                    7
+                  </button>
+                  <button
+                    type="button"
+                    data-seats="8"
+                    data-seat-label="Party of 8"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
+                  >
+                    8
+                  </button>
+                  <button
+                    type="button"
+                    data-seats="9"
+                    data-seat-label="Party of 9"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
+                  >
+                    9
+                  </button>
+                  <button
+                    type="button"
+                    data-seats="10"
+                    data-seat-label="Party of 10"
+                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
+                  >
+                    10
                   </button>
                 </div>
               </div>
@@ -2283,8 +2331,7 @@
         });
 
         // Apps Script backend (fetch API for GitHub Pages)
-        const SCRIPT_URL =
-          "https://script.google.com/macros/s/AKfycbwsMiU6v4acy7SsnfYPcndttPUMsas1PoR60PywxnNMrnzB0ZjmcLt3l1cHJtVZY-kcJw/exec";
+        const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
 
         const run = async (fn, arg) => {
           if (fn === "messages") {
