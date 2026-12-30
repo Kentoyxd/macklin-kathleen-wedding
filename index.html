@@ -1,0 +1,2402 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Macklin & Kathleen — May 15, 2027</title>
+    <meta
+      name="description"
+      content="Lloyd Macklin Vallejos Geolin & Kathleen Yap Amaya are getting married on Saturday, 15 May 2027 in Dalaguete, Cebu."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP, ScrollTrigger & Lucide Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              buttercream: "#FFFDF5",
+              cream: "#FBF7EC",
+              espresso: "#2B2418",
+              muted: "#6E6250",
+              butter: "#F2C94C",
+              butterRich: "#EAB308",
+              sunflower: "#D99B26",
+              sunflowerDark: "#B37B12",
+              honey: "#F7E29C",
+              amberSoft: "#F3D472",
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "serif"],
+              script: ['"Great Vibes"', "cursive"],
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            },
+            letterSpacing: {
+              widestPlus: "0.25em",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --bg-buttercream: #fffdf5;
+        --text-espresso: #2b2418;
+        --accent-butter: #f2c94c;
+        --accent-sunflower: #d99b26;
+      }
+
+      body {
+        background-color: var(--bg-buttercream);
+        color: var(--text-espresso);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .paper-texture {
+        background-image: radial-gradient(
+          rgba(179, 123, 18, 0.055) 1px,
+          transparent 0
+        );
+        background-size: 24px 24px;
+      }
+
+      .golden-glow {
+        background: radial-gradient(
+          circle,
+          rgba(242, 201, 76, 0.24) 0%,
+          rgba(255, 253, 245, 0) 70%
+        );
+      }
+
+      .sf {
+        display: block;
+        overflow: visible;
+      }
+      .nav-flower {
+        width: 34px;
+        height: 34px;
+        animation: spin 60s linear infinite;
+        filter: drop-shadow(0 2px 5px rgba(120, 70, 0, 0.22));
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      #envelope-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        pointer-events: auto;
+        background: #fbf7ec;
+      }
+
+      .envelope-half {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        overflow: hidden;
+        background: radial-gradient(
+          circle at 50% 50%,
+          #fffdf5 0%,
+          #fbf7ec 55%,
+          #f2e2b6 100%
+        );
+        transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        will-change: transform;
+      }
+
+      .envelope-half::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(rgba(179, 123, 18, 0.09) 1px, transparent 0),
+          linear-gradient(
+            135deg,
+            rgba(242, 201, 76, 0.08) 25%,
+            transparent 25%
+          ),
+          linear-gradient(225deg, rgba(217, 155, 38, 0.06) 25%, transparent 25%);
+        background-size:
+          22px 22px,
+          100% 100%,
+          100% 100%;
+        pointer-events: none;
+      }
+
+      .envelope-top {
+        top: 0;
+        border-bottom: 1.5px solid rgba(217, 155, 38, 0.45);
+        box-shadow: 0 12px 35px rgba(43, 36, 24, 0.1);
+      }
+      .envelope-bottom {
+        bottom: 0;
+        border-top: 1.5px solid rgba(217, 155, 38, 0.45);
+        box-shadow: 0 -12px 35px rgba(43, 36, 24, 0.06);
+      }
+
+      .env-deco-flower {
+        position: absolute;
+        width: clamp(110px, 22vw, 210px);
+        height: clamp(110px, 22vw, 210px);
+        opacity: 0.28;
+        pointer-events: none;
+        animation: slowSpin 90s linear infinite;
+        filter: drop-shadow(0 6px 14px rgba(179, 123, 18, 0.15));
+      }
+      .env-deco-flower.tl {
+        top: -55px;
+        left: -55px;
+      }
+      .env-deco-flower.tr {
+        top: -55px;
+        right: -55px;
+        animation-direction: reverse;
+      }
+      .env-deco-flower.bl {
+        bottom: -55px;
+        left: -55px;
+        animation-direction: reverse;
+      }
+      .env-deco-flower.br {
+        bottom: -55px;
+        right: -55px;
+      }
+      @keyframes slowSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes envFloat {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      @keyframes sealPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(242, 201, 76, 0.55);
+        }
+        50% {
+          box-shadow: 0 0 0 18px rgba(242, 201, 76, 0);
+        }
+      }
+      @keyframes shimmerText {
+        0% {
+          background-position: -200% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      .env-title-shimmer {
+        background: linear-gradient(
+          90deg,
+          #2b2418 0%,
+          #b37b12 45%,
+          #d99b26 55%,
+          #2b2418 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmerText 6s linear infinite;
+      }
+      .env-float {
+        animation: envFloat 3.6s ease-in-out infinite;
+      }
+
+      #envelope-overlay.opened {
+        background: transparent;
+        pointer-events: none;
+      }
+      #envelope-overlay.opened .envelope-top {
+        transform: translateY(-102%);
+      }
+      #envelope-overlay.opened .envelope-bottom {
+        transform: translateY(102%);
+      }
+      #envelope-overlay.opened .wax-seal-wrapper {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+        pointer-events: none;
+      }
+
+      .wax-seal-wrapper {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 105;
+        transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .wax-seal {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        filter: drop-shadow(0 12px 26px rgba(120, 70, 0, 0.35));
+        animation: sealPulse 2.6s ease-in-out infinite;
+        transition:
+          transform 0.35s ease,
+          filter 0.35s ease;
+      }
+      .wax-seal:hover {
+        transform: scale(1.08);
+        filter: drop-shadow(0 16px 34px rgba(120, 70, 0, 0.45));
+      }
+
+      #petals-container {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 30;
+        overflow: hidden;
+      }
+      .sunflower-petal {
+        position: absolute;
+        top: -40px;
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform, opacity;
+        filter: drop-shadow(0 2px 4px rgba(217, 155, 38, 0.2));
+      }
+
+      .editorial-frame {
+        position: relative;
+      }
+      .editorial-frame::after {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid rgba(255, 253, 245, 0.72);
+        pointer-events: none;
+        border-radius: inherit;
+      }
+
+      .faq-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      .faq-item.active .faq-content {
+        grid-template-rows: 1fr;
+      }
+      .faq-inner {
+        overflow: hidden;
+      }
+      .faq-icon {
+        transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      .faq-item.active .faq-icon {
+        transform: rotate(45deg);
+      }
+
+      /* 3D Coverflow Gallery */
+      .coverflow-viewport {
+        position: relative;
+        width: 100%;
+        max-width: 1040px;
+        height: clamp(290px, 46vw, 440px);
+        margin: 0 auto;
+        perspective: 1200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .coverflow-track {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+      }
+      .coverflow-slide {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: clamp(200px, 34vw, 320px);
+        height: clamp(250px, 42vw, 400px);
+        border: 3px solid rgba(217, 155, 38, 0.35);
+        padding: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #fbf7ec center/cover no-repeat;
+        cursor: pointer;
+        user-select: none;
+        box-shadow: 0 20px 45px rgba(43, 36, 24, 0.22);
+        will-change: transform, opacity;
+        transform-origin: center center;
+      }
+      .coverflow-slide:focus-visible {
+        outline: 2px solid #d99b26;
+        outline-offset: 4px;
+      }
+      .coverflow-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 26px;
+      }
+      .cf-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1.5px solid #d99b26;
+        background: #fffdf5;
+        color: #b37b12;
+        font-size: 1.15rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .cf-btn:hover {
+        background: #d99b26;
+        color: #fffdf5;
+        transform: scale(1.08);
+      }
+      .cf-dots {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .cf-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 0;
+        padding: 0;
+        background: rgba(179, 123, 18, 0.28);
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+      .cf-dot.is-active {
+        width: 26px;
+        border-radius: 999px;
+        background: #d99b26;
+      }
+
+      #lb {
+        border: 0;
+        padding: 0;
+        background: none;
+        max-width: 94vw;
+      }
+      #lb img {
+        display: block;
+        max-width: 94vw;
+        max-height: 84vh;
+        border-radius: 16px;
+      }
+      #lb::backdrop {
+        background: rgba(43, 36, 24, 0.85);
+        backdrop-filter: blur(4px);
+      }
+
+      .mapwrap {
+        position: relative;
+        margin: 14px 0;
+      }
+      #vmap {
+        width: 100%;
+        border-radius: 16px;
+        display: block;
+        background: #fff8dc;
+      }
+      #gmap {
+        position: absolute !important;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.8s;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .mq {
+        display: flex;
+        width: max-content;
+        animation: mqslide 65s linear infinite;
+      }
+      .mq-g {
+        display: flex;
+        flex: none;
+      }
+      .mq-g span {
+        padding: 0 0.65em;
+      }
+      @keyframes mqslide {
+        to {
+          transform: translate3d(-50%, 0, 0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        #petals-container {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body
+    id="body-root"
+    class="paper-texture selection:bg-butter/40 selection:text-espresso overflow-hidden"
+  >
+    <!-- Hosted wedding audio track -->
+    <audio id="wedding-audio" preload="auto" loop playsinline></audio>
+
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- 1. ENVELOPE INTRO -->
+    <div id="envelope-overlay" aria-label="Wedding Invitation Envelope">
+      <div
+        class="envelope-half envelope-top flex flex-col items-center justify-end pb-24 sm:pb-28 px-6 text-center"
+      >
+        <svg
+          class="sf env-deco-flower tl"
+          viewBox="-100 -100 200 200"
+          aria-hidden="true"
+        ></svg>
+        <svg
+          class="sf env-deco-flower tr"
+          viewBox="-100 -100 200 200"
+          aria-hidden="true"
+        ></svg>
+        <div class="relative z-10 env-float space-y-2">
+          <span
+            class="inline-block text-[11px] sm:text-xs uppercase tracking-widestPlus text-sunflowerDark font-semibold"
+            >You're Invited</span
+          >
+          <h2
+            class="env-title-shimmer font-script text-5xl sm:text-6xl leading-tight"
+          >
+            Macklin & Kathleen
+          </h2>
+        </div>
+      </div>
+
+      <div class="wax-seal-wrapper flex flex-col items-center">
+        <button
+          id="open-envelope-btn"
+          type="button"
+          class="wax-seal group relative"
+          aria-label="Open Wedding Invitation"
+        >
+          <svg
+            class="sf w-full h-full"
+            viewBox="-100 -100 200 200"
+            aria-hidden="true"
+          ></svg>
+        </button>
+        <span
+          class="mt-3 text-[10px] uppercase tracking-widestPlus text-muted font-semibold bg-buttercream/85 px-3 py-1 rounded-full border border-sunflower/25 shadow-sm"
+          >Tap seal to open</span
+        >
+      </div>
+
+      <div
+        class="envelope-half envelope-bottom flex flex-col items-center justify-start pt-24 sm:pt-28 px-6 text-center"
+      >
+        <svg
+          class="sf env-deco-flower bl"
+          viewBox="-100 -100 200 200"
+          aria-hidden="true"
+        ></svg>
+        <svg
+          class="sf env-deco-flower br"
+          viewBox="-100 -100 200 200"
+          aria-hidden="true"
+        ></svg>
+        <div class="relative z-10 space-y-1.5">
+          <p class="font-serif italic text-lg sm:text-xl text-espresso/85">
+            Saturday, 15 May 2027 • Dalaguete, Cebu
+          </p>
+          <p
+            class="text-[11px] uppercase tracking-widestPlus text-sunflowerDark font-medium"
+          >
+            A Sunlit Celebration of Love
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 opacity-0 -translate-y-4 bg-buttercream/90 backdrop-blur-md border-b border-sunflower/15"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4"
+      >
+        <a
+          href="#hero"
+          class="font-serif text-2xl tracking-wider text-espresso font-medium shrink-0 whitespace-nowrap"
+        >
+          M <span class="text-sunflower italic">&</span> K
+        </a>
+        <nav
+          class="hidden md:flex items-center space-x-7 text-xs uppercase tracking-widest text-muted font-medium"
+          aria-label="Primary"
+        >
+          <a href="#story" class="hover:text-sunflowerDark transition-colors"
+            >Our Story</a
+          >
+          <a href="#gallery" class="hover:text-sunflowerDark transition-colors"
+            >Gallery</a
+          >
+          <a href="#details" class="hover:text-sunflowerDark transition-colors"
+            >Details</a
+          >
+          <a href="#attire" class="hover:text-sunflowerDark transition-colors"
+            >Attire</a
+          >
+          <a
+            href="#love-messages"
+            class="hover:text-sunflowerDark transition-colors"
+            >Love Messages</a
+          >
+          <a href="#faq" class="hover:text-sunflowerDark transition-colors"
+            >FAQ</a
+          >
+        </nav>
+        <div class="flex items-center gap-3 shrink-0">
+          <svg
+            class="sf nav-flower"
+            viewBox="-100 -100 200 200"
+            aria-hidden="true"
+          ></svg>
+          <button
+            id="sound-toggle-btn"
+            type="button"
+            aria-label="Toggle wedding music"
+            class="w-9 h-9 rounded-full border border-sunflower/35 bg-cream text-espresso flex items-center justify-center hover:bg-sunflower hover:text-buttercream transition-colors cursor-pointer"
+          >
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <a
+            href="#rsvp"
+            class="px-5 py-2.5 rounded-full bg-sunflower text-buttercream text-xs uppercase tracking-widest font-medium hover:bg-espresso transition-colors duration-300 shadow-sm shrink-0"
+          >
+            RSVP
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. HERO -->
+      <section
+        id="hero"
+        class="relative min-h-screen w-full flex items-center justify-center overflow-hidden pt-24 pb-16 px-4 sm:px-8"
+      >
+        <div class="absolute inset-0 z-0 overflow-hidden">
+          <img
+            id="hero-parallax-img"
+            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=85"
+            onerror="
+              this.src =
+                'https://placehold.co/1920x1080/FBF7EC/D99B26?text=Macklin+%26+Kathleen'
+            "
+            alt="Golden sunflower and warm sunlight botanical backdrop"
+            class="w-full h-[118%] object-cover object-center scale-105 filter brightness-[0.95] contrast-[0.96]"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-buttercream/85 via-buttercream/80 to-buttercream"
+          ></div>
+          <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] rounded-full golden-glow pointer-events-none"
+          ></div>
+        </div>
+
+        <div
+          class="relative z-10 max-w-6xl mx-auto text-center space-y-6 sm:space-y-8"
+        >
+          <div
+            class="hero-stagger inline-flex items-center space-x-3 px-4 py-1.5 rounded-full bg-buttercream/90 backdrop-blur-md border border-sunflower/35 shadow-sm"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-butterRich"></span>
+            <span
+              class="text-[11px] uppercase tracking-widestPlus text-sunflowerDark font-semibold"
+              >We Are Getting Married</span
+            >
+            <span class="w-1.5 h-1.5 rounded-full bg-butterRich"></span>
+          </div>
+
+          <h1
+            class="hero-stagger whitespace-nowrap font-serif text-[clamp(2.2rem,6.8vw,6.2rem)] font-light text-espresso tracking-tight leading-none"
+          >
+            Macklin
+            <span class="italic font-normal text-sunflower">&</span> Kathleen
+          </h1>
+
+          <p
+            class="hero-stagger text-xs sm:text-sm uppercase tracking-widestPlus text-muted font-medium"
+          >
+            Lloyd Macklin Vallejos Geolin & Kathleen Yap Amaya
+          </p>
+
+          <p
+            class="hero-stagger text-xs sm:text-sm md:text-base uppercase tracking-widestPlus text-espresso/85 font-medium"
+          >
+            Saturday, 15 May 2027 • Dalaguete, Cebu
+          </p>
+
+          <div class="hero-stagger pt-2">
+            <div
+              class="inline-grid grid-cols-4 gap-3 sm:gap-6 md:gap-8 px-6 sm:px-10 py-5 sm:py-6 rounded-2xl bg-buttercream/92 backdrop-blur-md border border-sunflower/30 shadow-sm"
+            >
+              <div class="text-center">
+                <span
+                  id="cd-days"
+                  class="block font-serif text-3xl sm:text-4xl md:text-5xl text-espresso"
+                  >00</span
+                >
+                <span
+                  class="text-[10px] uppercase tracking-widest text-muted mt-1 block"
+                  >Days</span
+                >
+              </div>
+              <div
+                class="text-center border-l border-sunflower/25 pl-3 sm:pl-6 md:pl-8"
+              >
+                <span
+                  id="cd-hours"
+                  class="block font-serif text-3xl sm:text-4xl md:text-5xl text-espresso"
+                  >00</span
+                >
+                <span
+                  class="text-[10px] uppercase tracking-widest text-muted mt-1 block"
+                  >Hours</span
+                >
+              </div>
+              <div
+                class="text-center border-l border-sunflower/25 pl-3 sm:pl-6 md:pl-8"
+              >
+                <span
+                  id="cd-minutes"
+                  class="block font-serif text-3xl sm:text-4xl md:text-5xl text-espresso"
+                  >00</span
+                >
+                <span
+                  class="text-[10px] uppercase tracking-widest text-muted mt-1 block"
+                  >Minutes</span
+                >
+              </div>
+              <div
+                class="text-center border-l border-sunflower/25 pl-3 sm:pl-6 md:pl-8"
+              >
+                <span
+                  id="cd-seconds"
+                  class="block font-serif text-3xl sm:text-4xl md:text-5xl text-sunflowerDark"
+                  >00</span
+                >
+                <span
+                  class="text-[10px] uppercase tracking-widest text-muted mt-1 block"
+                  >Seconds</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="hero-stagger pt-2 flex flex-wrap items-center justify-center gap-4"
+          >
+            <a
+              href="#rsvp"
+              class="px-7 py-3 rounded-full bg-sunflower text-buttercream text-xs uppercase tracking-widest font-semibold hover:bg-espresso transition-colors shadow-sm"
+            >
+              RSVP Now
+            </a>
+            <a
+              href="#story"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-sunflower/40 bg-buttercream/80 text-xs uppercase tracking-widest text-espresso hover:border-espresso transition-colors"
+            >
+              <span>Scroll to Explore</span>
+              <i
+                data-lucide="arrow-down"
+                class="w-3.5 h-3.5 text-sunflower"
+              ></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div
+        class="border-y border-sunflower/25 bg-cream/80 py-3.5 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div
+          class="mq font-serif italic text-xl sm:text-2xl text-sunflowerDark"
+        >
+          <div class="mq-g">
+            <span>Macklin & Kathleen</span><span>•</span><span>15.05.2027</span
+            ><span>•</span><span>Dalaguete, Cebu</span><span>•</span
+            ><span>Macklin & Kathleen</span><span>•</span><span>15.05.2027</span
+            ><span>•</span><span>Dalaguete, Cebu</span><span>•</span>
+          </div>
+          <div class="mq-g">
+            <span>Macklin & Kathleen</span><span>•</span><span>15.05.2027</span
+            ><span>•</span><span>Dalaguete, Cebu</span><span>•</span
+            ><span>Macklin & Kathleen</span><span>•</span><span>15.05.2027</span
+            ><span>•</span><span>Dalaguete, Cebu</span><span>•</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. OUR STORY -->
+      <section id="story" class="py-24 sm:py-32 px-4 sm:px-8 max-w-6xl mx-auto">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
+        >
+          <div class="lg:col-span-6 relative">
+            <div
+              class="reveal-up editorial-frame rounded-2xl overflow-hidden shadow-lg aspect-[4/5] bg-cream border border-honey/60"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85"
+                onerror="
+                  this.src =
+                    'https://placehold.co/800x1000/FBF7EC/D99B26?text=Our+Story'
+                "
+                alt="Macklin and Kathleen walking together at golden hour"
+                class="parallax-img w-full h-[112%] object-cover object-center"
+              />
+            </div>
+            <div
+              class="reveal-up absolute -bottom-6 right-2 sm:-bottom-8 sm:-right-6 w-32 sm:w-48 md:w-56 aspect-square rounded-2xl overflow-hidden border-4 border-buttercream shadow-xl bg-cream"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80"
+                onerror="
+                  this.src =
+                    'https://placehold.co/400x400/F7E29C/2B2418?text=Forever'
+                "
+                alt="Bright golden sunflowers in sunlight"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 lg:pl-6 space-y-6">
+            <p
+              class="reveal-up text-xs uppercase tracking-widestPlus text-sunflowerDark font-semibold"
+            >
+              Chapter One • Save The Date
+            </p>
+            <h2
+              class="reveal-up font-serif text-4xl sm:text-5xl md:text-6xl font-light text-espresso leading-[1.1]"
+            >
+              Two hearts, one
+              <span class="italic text-sunflower">sunny day.</span>
+            </h2>
+            <div class="reveal-up w-16 h-px bg-butterRich my-4"></div>
+            <p
+              class="reveal-up text-muted leading-relaxed text-sm sm:text-base font-light"
+            >
+              Like a sunflower turns to follow the light, we found our way to
+              each other. Now we’d love for you to be there as we begin our
+              forever, surrounded by golden fields, laughter, and the people we
+              love most.
+            </p>
+            <div class="reveal-up pt-4 border-t border-sunflower/25">
+              <p class="font-serif italic text-2xl text-espresso">
+                “Keep your face to the sunshine and you cannot see a shadow.”
+              </p>
+              <p class="text-xs uppercase tracking-widest text-muted mt-1">
+                — Helen Keller
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY: GSAP Automatic 3D Coverflow Carousel -->
+      <section
+        id="gallery"
+        class="py-20 px-4 sm:px-8 max-w-6xl mx-auto overflow-hidden"
+      >
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <p
+            class="reveal-up text-xs uppercase tracking-widestPlus text-sunflowerDark font-semibold"
+          >
+            Moments With Us
+          </p>
+          <h2
+            class="reveal-up font-serif text-4xl sm:text-5xl font-light text-espresso"
+          >
+            Engagement <span class="italic text-sunflower">Gallery</span>
+          </h2>
+        </div>
+
+        <div class="reveal-up coverflow-viewport">
+          <div class="coverflow-track" id="pics"></div>
+        </div>
+
+        <div class="reveal-up coverflow-controls">
+          <button
+            type="button"
+            class="cf-btn"
+            id="cfPrev"
+            aria-label="Previous photo"
+          >
+            &#8592;
+          </button>
+          <div class="cf-dots" id="cfDots"></div>
+          <button
+            type="button"
+            class="cf-btn"
+            id="cfNext"
+            aria-label="Next photo"
+          >
+            &#8594;
+          </button>
+        </div>
+
+        <dialog id="lb" aria-label="Photo preview">
+          <img id="lbimg" alt="" />
+        </dialog>
+      </section>
+
+      <!-- 4. EVENT DETAILS & TIMELINE -->
+      <section
+        id="details"
+        class="py-24 sm:py-32 px-4 sm:px-8 bg-cream/85 border-y border-sunflower/20"
+      >
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-16 sm:mb-20 space-y-4">
+            <p
+              class="reveal-up text-xs uppercase tracking-widestPlus text-sunflowerDark font-semibold"
+            >
+              When & Where
+            </p>
+            <h2
+              class="reveal-up font-serif text-4xl sm:text-5xl md:text-6xl font-light text-espresso"
+            >
+              The Wedding <span class="italic text-sunflower">Celebration</span>
+            </h2>
+            <p class="reveal-up text-sm sm:text-base text-muted font-light">
+              Tap either venue card to preview the map and open directions.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
+            <button
+              type="button"
+              data-v="church"
+              class="vcard reveal-up text-left group bg-buttercream rounded-2xl p-8 sm:p-10 border border-sunflower/25 shadow-sm hover:shadow-md hover:border-butterRich/60 transition-all duration-500 flex flex-col justify-between cursor-pointer"
+            >
+              <div class="space-y-5">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-3.5 py-1 rounded-full bg-honey/55 text-espresso text-xs uppercase tracking-widest font-medium"
+                    >01 • Ceremony</span
+                  >
+                  <i data-lucide="church" class="w-5 h-5 text-sunflower"></i>
+                </div>
+                <h3 class="font-serif text-3xl sm:text-4xl text-espresso">
+                  San Guillermo de Aquitania Church
+                </h3>
+                <div class="space-y-2 text-sm text-muted">
+                  <p class="flex items-center gap-2.5">
+                    <i
+                      data-lucide="clock"
+                      class="w-4 h-4 text-sunflower shrink-0"
+                    ></i
+                    ><span>Saturday, 15 May 2027 • 3:00 PM</span>
+                  </p>
+                  <p class="flex items-start gap-2.5">
+                    <i
+                      data-lucide="map-pin"
+                      class="w-4 h-4 text-sunflower shrink-0 mt-0.5"
+                    ></i
+                    ><span>Poblacion, Dalaguete, Cebu</span>
+                  </p>
+                </div>
+              </div>
+              <span
+                class="inline-flex items-center gap-2 pt-6 text-xs uppercase tracking-widest font-semibold text-sunflowerDark"
+              >
+                <span>Tap to see location & map</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              data-v="reception"
+              class="vcard reveal-up text-left group bg-buttercream rounded-2xl p-8 sm:p-10 border border-sunflower/25 shadow-sm hover:shadow-md hover:border-butterRich/60 transition-all duration-500 flex flex-col justify-between cursor-pointer"
+            >
+              <div class="space-y-5">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-3.5 py-1 rounded-full bg-butter/35 text-sunflowerDark text-xs uppercase tracking-widest font-medium"
+                    >02 • Reception</span
+                  >
+                  <i data-lucide="wine" class="w-5 h-5 text-sunflower"></i>
+                </div>
+                <h3 class="font-serif text-3xl sm:text-4xl text-espresso">
+                  Dalaguete Reception
+                </h3>
+                <div class="space-y-2 text-sm text-muted">
+                  <p class="flex items-center gap-2.5">
+                    <i
+                      data-lucide="clock"
+                      class="w-4 h-4 text-sunflower shrink-0"
+                    ></i
+                    ><span>Saturday, 15 May 2027 • 5:00 PM</span>
+                  </p>
+                  <p class="flex items-start gap-2.5">
+                    <i
+                      data-lucide="map-pin"
+                      class="w-4 h-4 text-sunflower shrink-0 mt-0.5"
+                    ></i
+                    ><span>Poblacion, Dalaguete, Cebu • Dinner & dancing</span>
+                  </p>
+                </div>
+              </div>
+              <span
+                class="inline-flex items-center gap-2 pt-6 text-xs uppercase tracking-widest font-semibold text-sunflowerDark"
+              >
+                <span>Tap to see location & map</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </button>
+          </div>
+
+          <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+              <p
+                class="text-xs uppercase tracking-widestPlus text-sunflowerDark font-semibold"
+              >
+                Order of Events
+              </p>
+              <h3 class="font-serif text-3xl sm:text-4xl text-espresso mt-2">
+                The Day’s Itinerary
+              </h3>
+            </div>
+
+            <div id="timeline-container" class="relative pl-8 sm:pl-0">
+              <div
+                class="absolute left-3 sm:left-1/2 top-2 bottom-2 w-px bg-sunflower/25 -translate-x-1/2"
+              ></div>
+              <div
+                id="timeline-progress"
+                class="absolute left-3 sm:left-1/2 top-2 bottom-2 w-0.5 bg-butterRich -translate-x-1/2 origin-top scale-y-0"
+              ></div>
+
+              <div class="space-y-12">
+                <div
+                  class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-12 items-center"
+                >
+                  <div class="sm:text-right space-y-1">
+                    <span
+                      class="text-xs uppercase tracking-widest text-sunflowerDark font-semibold"
+                      >1:30 PM</span
+                    >
+                    <h4 class="font-serif text-2xl text-espresso">
+                      Guests Arrive
+                    </h4>
+                    <p class="text-xs sm:text-sm text-muted font-light">
+                      Welcome refreshments and seating.
+                    </p>
+                  </div>
+                  <div class="hidden sm:block"></div>
+                  <span
+                    class="absolute -left-5 sm:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-buttercream border-2 border-sunflower -translate-x-1/2"
+                  ></span>
+                </div>
+                <div
+                  class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-12 items-center"
+                >
+                  <div class="hidden sm:block"></div>
+                  <div class="space-y-1">
+                    <span
+                      class="text-xs uppercase tracking-widest text-sunflowerDark font-semibold"
+                      >3:00 PM</span
+                    >
+                    <h4 class="font-serif text-2xl text-espresso">
+                      Wedding Ceremony
+                    </h4>
+                    <p class="text-xs sm:text-sm text-muted font-light">
+                      San Guillermo de Aquitania Church, Dalaguete.
+                    </p>
+                  </div>
+                  <span
+                    class="absolute -left-5 sm:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-buttercream border-2 border-sunflower -translate-x-1/2"
+                  ></span>
+                </div>
+                <div
+                  class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-12 items-center"
+                >
+                  <div class="sm:text-right space-y-1">
+                    <span
+                      class="text-xs uppercase tracking-widest text-sunflowerDark font-semibold"
+                      >4:30 PM</span
+                    >
+                    <h4 class="font-serif text-2xl text-espresso">
+                      Photos & Cocktail Hour
+                    </h4>
+                    <p class="text-xs sm:text-sm text-muted font-light">
+                      Golden-hour portraits and refreshments.
+                    </p>
+                  </div>
+                  <div class="hidden sm:block"></div>
+                  <span
+                    class="absolute -left-5 sm:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-buttercream border-2 border-sunflower -translate-x-1/2"
+                  ></span>
+                </div>
+                <div
+                  class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-12 items-center"
+                >
+                  <div class="hidden sm:block"></div>
+                  <div class="space-y-1">
+                    <span
+                      class="text-xs uppercase tracking-widest text-sunflowerDark font-semibold"
+                      >5:30 PM</span
+                    >
+                    <h4 class="font-serif text-2xl text-espresso">
+                      Dinner Reception
+                    </h4>
+                    <p class="text-xs sm:text-sm text-muted font-light">
+                      Plated dinner and celebration in Dalaguete.
+                    </p>
+                  </div>
+                  <span
+                    class="absolute -left-5 sm:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-buttercream border-2 border-sunflower -translate-x-1/2"
+                  ></span>
+                </div>
+                <div
+                  class="timeline-item relative sm:grid sm:grid-cols-2 sm:gap-12 items-center"
+                >
+                  <div class="sm:text-right space-y-1">
+                    <span
+                      class="text-xs uppercase tracking-widest text-sunflowerDark font-semibold"
+                      >7:00 PM – 8:00 PM</span
+                    >
+                    <h4 class="font-serif text-2xl text-espresso">
+                      Toasts, First Dance & Party
+                    </h4>
+                    <p class="text-xs sm:text-sm text-muted font-light">
+                      Music, dancing, and late-night celebration.
+                    </p>
+                  </div>
+                  <div class="hidden sm:block"></div>
+                  <span
+                    class="absolute -left-5 sm:left-1/2 top-1.5 w-3.5 h-3.5 rounded-full bg-buttercream border-2 border-sunflower -translate-x-1/2"
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ATTIRE -->
+      <section
+        id="attire"
+        class="py-24 sm:py-32 px-4 sm:px-8 max-w-6xl mx-auto"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
+        >
+          <div class="lg:col-span-7 space-y-8">
+            <div class="space-y-3">
+              <p
+                class="reveal-up text-xs uppercase tracking-widestPlus text-sunflowerDark font-semibold"
+              >
+                Guest Attire
+              </p>
+              <h2
+                class="reveal-up font-serif text-4xl sm:text-5xl font-light text-espresso"
+              >
+                Garden Formal &
+                <span class="italic text-sunflower">Sunlit Elegance</span>
+              </h2>
+              <p
+                class="reveal-up text-sm sm:text-base text-muted font-light leading-relaxed"
+              >
+                Golds, creams, butter yellows, and soft greens are warmly
+                welcomed. Block heels or flats are recommended for grassy areas.
+              </p>
+            </div>
+
+            <div
+              class="reveal-up bg-cream rounded-2xl p-6 sm:p-8 border border-sunflower/25 space-y-5"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="text-xs uppercase tracking-widest text-espresso font-medium"
+                  >Wedding Color Palette</span
+                >
+                <span
+                  id="swatch-label"
+                  class="font-serif italic text-sunflowerDark text-lg"
+                  >Pastel Butter (#FFF2B3)</span
+                >
+              </div>
+              <div class="grid grid-cols-5 gap-3 sm:gap-4">
+                <button
+                  type="button"
+                  data-color-name="Pastel Butter (#FFF2B3)"
+                  class="swatch-btn group flex flex-col items-center gap-2 cursor-pointer"
+                >
+                  <span
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FFF2B3] ring-2 ring-offset-2 ring-offset-cream ring-espresso/50 transition-transform group-hover:scale-110"
+                  ></span>
+                  <span
+                    class="text-[9px] uppercase tracking-wider text-muted text-center"
+                    >Butter</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  data-color-name="Butter Yellow (#FFE082)"
+                  class="swatch-btn group flex flex-col items-center gap-2 cursor-pointer"
+                >
+                  <span
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FFE082] transition-transform group-hover:scale-110"
+                  ></span>
+                  <span
+                    class="text-[9px] uppercase tracking-wider text-muted text-center"
+                    >Yellow</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  data-color-name="Honey Gold (#FFC74D)"
+                  class="swatch-btn group flex flex-col items-center gap-2 cursor-pointer"
+                >
+                  <span
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FFC74D] transition-transform group-hover:scale-110"
+                  ></span>
+                  <span
+                    class="text-[9px] uppercase tracking-wider text-muted text-center"
+                    >Honey</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  data-color-name="Champagne (#E9C98A)"
+                  class="swatch-btn group flex flex-col items-center gap-2 cursor-pointer"
+                >
+                  <span
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#E9C98A] transition-transform group-hover:scale-110"
+                  ></span>
+                  <span
+                    class="text-[9px] uppercase tracking-wider text-muted text-center"
+                    >Champagne</span
+                  >
+                </button>
+                <button
+                  type="button"
+                  data-color-name="Antique Gold (#C9B27D)"
+                  class="swatch-btn group flex flex-col items-center gap-2 cursor-pointer"
+                >
+                  <span
+                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#C9B27D] transition-transform group-hover:scale-110"
+                  ></span>
+                  <span
+                    class="text-[9px] uppercase tracking-wider text-muted text-center"
+                    >Antique</span
+                  >
+                </button>
+              </div>
+              <div
+                class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-sunflower/20 text-xs sm:text-sm text-muted font-light"
+              >
+                <div>
+                  <p class="font-medium text-espresso mb-1">Ladies</p>
+                  <p>
+                    Midi or floor-length dresses in butter, gold, or champagne.
+                  </p>
+                </div>
+                <div>
+                  <p class="font-medium text-espresso mb-1">Gentlemen</p>
+                  <p>
+                    Suit or barong with tie/bow tie; tan, beige, or brown tones.
+                  </p>
+                </div>
+                <div>
+                  <p class="font-medium text-espresso mb-1">Please Avoid</p>
+                  <p>White/ivory, jeans, shorts, flip-flops, or neon colors.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 reveal-up">
+            <div
+              class="bg-buttercream rounded-2xl p-8 sm:p-10 border border-sunflower/35 shadow-sm space-y-5"
+            >
+              <div
+                class="w-11 h-11 rounded-full bg-butter/30 flex items-center justify-center text-sunflowerDark"
+              >
+                <i data-lucide="gift" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif text-3xl text-espresso">
+                Your Presence Is Our Gift
+              </h3>
+              <p class="text-sm text-muted font-light leading-relaxed">
+                Traveling to Dalaguete, Cebu to celebrate with us means the
+                world. If you wish to share a monetary gift toward our future
+                home, you may use the account details below.
+              </p>
+              <div
+                class="p-4 rounded-xl bg-cream border border-sunflower/25 flex items-center justify-between gap-3"
+              >
+                <div>
+                  <p class="text-[10px] uppercase tracking-widest text-muted">
+                    BPI • Macklin & Kathleen
+                  </p>
+                  <p
+                    id="gift-account-num"
+                    class="font-mono text-sm text-espresso font-medium mt-0.5"
+                  >
+                    0049-2841-92
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="copy-account-btn"
+                  class="px-3.5 py-2 rounded-lg bg-buttercream border border-sunflower/35 text-xs text-espresso hover:bg-espresso hover:text-butter transition-colors cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. RSVP & GUESTBOOK -->
+      <section
+        id="rsvp"
+        class="py-24 sm:py-32 px-4 sm:px-8 bg-espresso text-buttercream relative overflow-hidden"
+      >
+        <div
+          class="pointer-events-none select-none absolute -right-12 -bottom-20 font-serif text-[18rem] text-butter/[0.04] leading-none"
+        >
+          M&K
+        </div>
+
+        <div
+          class="max-w-6xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
+        >
+          <div
+            class="lg:col-span-6 bg-buttercream text-espresso rounded-2xl p-8 sm:p-10 shadow-xl border border-butter/30"
+          >
+            <div class="space-y-2 mb-8">
+              <p
+                class="text-xs uppercase tracking-widestPlus text-sunflowerDark font-semibold"
+              >
+                Join Our Celebration
+              </p>
+              <h2
+                class="font-serif text-4xl sm:text-5xl font-light text-espresso"
+              >
+                RSVP
+              </h2>
+            </div>
+
+            <form id="rsvp-form" class="space-y-5" novalidate>
+              <div>
+                <label
+                  for="guest-name"
+                  class="block text-xs uppercase tracking-widest text-espresso/80 font-medium mb-2"
+                  >Full Name *</label
+                >
+                <input
+                  id="guest-name"
+                  type="text"
+                  required
+                  placeholder="e.g. Maria Santos"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-sunflower/25 text-sm focus:outline-none focus:border-sunflower"
+                />
+              </div>
+              <div>
+                <label
+                  for="guest-email"
+                  class="block text-xs uppercase tracking-widest text-espresso/80 font-medium mb-2"
+                  >Email</label
+                >
+                <input
+                  id="guest-email"
+                  type="email"
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-sunflower/25 text-sm focus:outline-none focus:border-sunflower"
+                />
+              </div>
+              <div>
+                <span
+                  class="block text-xs uppercase tracking-widest text-espresso/80 font-medium mb-2"
+                  >Will You Be Joining Us? *</span
+                >
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="att"
+                      value="yes"
+                      checked
+                      class="peer sr-only"
+                    />
+                    <div
+                      class="p-3.5 rounded-xl border border-sunflower/30 bg-cream/60 text-center text-xs sm:text-sm font-medium text-muted peer-checked:bg-sunflower peer-checked:text-buttercream peer-checked:border-sunflower transition-all"
+                    >
+                      Joyfully Accept
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="att"
+                      value="no"
+                      class="peer sr-only"
+                    />
+                    <div
+                      class="p-3.5 rounded-xl border border-sunflower/30 bg-cream/60 text-center text-xs sm:text-sm font-medium text-muted peer-checked:bg-espresso peer-checked:text-butter peer-checked:border-espresso transition-all"
+                    >
+                      Regretfully Decline
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div
+                id="guest-details-fields"
+                class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+              >
+                <div>
+                  <label
+                    for="guest-count"
+                    class="block text-xs uppercase tracking-widest text-espresso/80 font-medium mb-2"
+                    >Guests (including you)</label
+                  >
+                  <select
+                    id="guest-count"
+                    class="w-full px-4 py-3 rounded-xl bg-cream border border-sunflower/25 text-sm focus:outline-none focus:border-sunflower"
+                  >
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    for="guest-meal"
+                    class="block text-xs uppercase tracking-widest text-espresso/80 font-medium mb-2"
+                    >Meal Preference</label
+                  >
+                  <select
+                    id="guest-meal"
+                    class="w-full px-4 py-3 rounded-xl bg-cream border border-sunflower/25 text-sm focus:outline-none focus:border-sunflower"
+                  >
+                    <option>Chicken</option>
+                    <option>Beef</option>
+                    <option>Fish</option>
+                    <option>Vegetarian</option>
+                  </select>
+                </div>
+              </div>
+              <p
+                id="rsvp-msg"
+                class="text-xs text-sunflowerDark min-h-[1.2em]"
+                aria-live="polite"
+              ></p>
+              <button
+                type="submit"
+                id="send-rsvp"
+                class="w-full py-3.5 px-6 rounded-full bg-espresso text-butter text-xs uppercase tracking-widest font-semibold hover:bg-sunflower hover:text-buttercream transition-colors cursor-pointer"
+              >
+                Send My RSVP
+              </button>
+            </form>
+
+            <div
+              id="rsvp-confirmation"
+              class="hidden text-center py-8 space-y-4"
+            >
+              <h3 id="confirm-title" class="font-serif text-3xl text-espresso">
+                Thank you!
+              </h3>
+              <p
+                id="confirm-subtitle"
+                class="text-sm text-muted font-light"
+              ></p>
+              <button
+                type="button"
+                id="reset-rsvp-btn"
+                class="px-5 py-2.5 rounded-full border border-sunflower/40 text-xs uppercase tracking-widest text-espresso hover:bg-espresso hover:text-butter transition-colors cursor-pointer"
+              >
+                Submit Another Response
+              </button>
+            </div>
+          </div>
+
+          <div id="love-messages" class="lg:col-span-6 space-y-6 scroll-mt-24">
+            <div class="space-y-2">
+              <p
+                class="text-xs uppercase tracking-widestPlus text-butter font-medium"
+              >
+                Notes of Sunshine & Love
+              </p>
+              <h3
+                class="font-serif text-4xl sm:text-5xl font-light text-buttercream"
+              >
+                Love Messages
+              </h3>
+            </div>
+
+            <form
+              id="love-message-form"
+              class="p-5 sm:p-6 rounded-2xl bg-buttercream/[0.1] border border-butter/30 space-y-4"
+            >
+              <input
+                id="love-msg-name"
+                type="text"
+                maxlength="60"
+                required
+                placeholder="Your name *"
+                class="w-full px-4 py-2.5 rounded-xl bg-buttercream/95 text-espresso text-sm focus:outline-none focus:ring-2 focus:ring-butter"
+              />
+              <textarea
+                id="love-msg-text"
+                rows="2"
+                maxlength="400"
+                required
+                placeholder="Write a love message or blessing... *"
+                class="w-full px-4 py-2.5 rounded-xl bg-buttercream/95 text-espresso text-sm focus:outline-none focus:ring-2 focus:ring-butter resize-none"
+              ></textarea>
+              <div class="flex items-center justify-between gap-3">
+                <span
+                  id="love-msg-feedback"
+                  class="text-xs text-butter"
+                  aria-live="polite"
+                ></span>
+                <button
+                  type="submit"
+                  class="px-6 py-2.5 rounded-full bg-butter text-espresso text-xs uppercase tracking-widest font-semibold hover:bg-honey transition-colors cursor-pointer"
+                >
+                  Post Love Message
+                </button>
+              </div>
+            </form>
+
+            <div
+              id="wishes-wall"
+              class="space-y-4 max-h-[460px] overflow-y-auto pr-1"
+              data-lenis-prevent
+            >
+              <article
+                class="p-6 rounded-2xl bg-buttercream/[0.08] border border-butter/20 space-y-3"
+              >
+                <p class="font-serif italic text-xl text-buttercream/95">
+                  “Wishing you both a lifetime filled with as much warmth,
+                  laughter, and sunshine as a blooming sunflower field. May
+                  every season of your marriage bring you closer together. So
+                  happy to celebrate this new chapter with you, Macklin &
+                  Kathleen!”
+                </p>
+                <div class="text-xs uppercase tracking-widest text-butter">
+                  Kent Israel Belarmino
+                </div>
+              </article>
+              <article
+                class="p-6 rounded-2xl bg-buttercream/[0.08] border border-butter/20 space-y-3"
+              >
+                <p class="font-serif italic text-xl text-buttercream/95">
+                  “Congratulations, Macklin & Kathleen! Here’s to taking the
+                  leap, chasing every bright moment together, and building a
+                  love that keeps growing stronger every day. Best wishes on
+                  your wedding!”
+                </p>
+                <div class="text-xs uppercase tracking-widest text-butter">
+                  Kent Israel Belarmino
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section id="faq" class="py-24 sm:py-32 px-4 sm:px-8 max-w-4xl mx-auto">
+        <div class="text-center space-y-3 mb-14">
+          <p
+            class="reveal-up text-xs uppercase tracking-widestPlus text-sunflowerDark font-semibold"
+          >
+            Guest Information
+          </p>
+          <h2
+            class="reveal-up font-serif text-4xl sm:text-5xl font-light text-espresso"
+          >
+            Frequently Asked
+            <span class="italic text-sunflower">Questions</span>
+          </h2>
+        </div>
+        <div class="space-y-4" id="faq-list">
+          <div
+            class="faq-item reveal-up bg-buttercream rounded-2xl border border-sunflower/25 px-6 sm:px-8 py-5"
+          >
+            <button
+              type="button"
+              class="faq-trigger w-full flex items-center justify-between text-left gap-4 cursor-pointer"
+            >
+              <span class="font-serif text-xl sm:text-2xl text-espresso"
+                >When should we submit our RSVP?</span
+              >
+              <span
+                class="faq-icon w-8 h-8 rounded-full bg-cream flex items-center justify-center text-espresso shrink-0"
+                ><i data-lucide="plus" class="w-4 h-4"></i
+              ></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p
+                  class="pt-4 text-sm text-muted font-light border-t border-sunflower/15 mt-4"
+                >
+                  Please submit your RSVP as early as convenient so we can
+                  finalize seating and catering.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="faq-item reveal-up bg-buttercream rounded-2xl border border-sunflower/25 px-6 sm:px-8 py-5"
+          >
+            <button
+              type="button"
+              class="faq-trigger w-full flex items-center justify-between text-left gap-4 cursor-pointer"
+            >
+              <span class="font-serif text-xl sm:text-2xl text-espresso"
+                >Is parking available near the church and reception?</span
+              >
+              <span
+                class="faq-icon w-8 h-8 rounded-full bg-cream flex items-center justify-center text-espresso shrink-0"
+                ><i data-lucide="plus" class="w-4 h-4"></i
+              ></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p
+                  class="pt-4 text-sm text-muted font-light border-t border-sunflower/15 mt-4"
+                >
+                  Yes, parking is available around Poblacion, Dalaguete, Cebu
+                  near San Guillermo de Aquitania Church and the reception area.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="faq-item reveal-up bg-buttercream rounded-2xl border border-sunflower/25 px-6 sm:px-8 py-5"
+          >
+            <button
+              type="button"
+              class="faq-trigger w-full flex items-center justify-between text-left gap-4 cursor-pointer"
+            >
+              <span class="font-serif text-xl sm:text-2xl text-espresso"
+                >Can I wear white or cream?</span
+              >
+              <span
+                class="faq-icon w-8 h-8 rounded-full bg-cream flex items-center justify-center text-espresso shrink-0"
+                ><i data-lucide="plus" class="w-4 h-4"></i
+              ></span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p
+                  class="pt-4 text-sm text-muted font-light border-t border-sunflower/15 mt-4"
+                >
+                  Please reserve pure white or bridal ivory for the bride;
+                  butter yellow, honey gold, champagne, and garden greens are
+                  ideal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Venue Modal -->
+    <div
+      id="venue"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Venue location"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/65 backdrop-blur-sm"
+    >
+      <div
+        id="vbox"
+        class="relative w-full max-w-lg max-h-[92dvh] overflow-auto bg-buttercream rounded-3xl p-6 text-center shadow-2xl border border-sunflower/30"
+      >
+        <button
+          id="vclose"
+          type="button"
+          aria-label="Close"
+          class="absolute right-4 top-3 text-2xl text-muted hover:text-espresso cursor-pointer"
+        >
+          ×
+        </button>
+        <h3 id="vtitle" class="font-serif text-3xl text-espresso"></h3>
+        <p id="vname" class="text-sm text-muted mt-1"></p>
+        <p
+          id="vwhen"
+          class="text-xs uppercase tracking-widest text-sunflowerDark mt-1"
+        ></p>
+        <div class="mapwrap" data-lenis-prevent>
+          <svg
+            id="vmap"
+            viewBox="0 0 400 260"
+            role="img"
+            aria-label="Illustrative map of Dalaguete, Cebu"
+          >
+            <path
+              d="M0 0H400V70C340 80 330 120 290 135C250 150 240 190 200 200C150 212 110 240 70 260H0Z"
+              fill="#FFF3C4"
+            />
+            <path
+              class="road"
+              d="M60 240C120 200 170 175 215 165S320 120 400 100"
+              fill="none"
+              stroke="#D4A02A"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <g id="pinwrap">
+              <circle id="ring" r="6" fill="#C99A1E" opacity="0" />
+              <g id="pin">
+                <path
+                  d="M0 0C-8-10-12-17-12-24a12 12 0 1 1 24 0C12-17 8-10 0 0Z"
+                  fill="#C99A1E"
+                />
+                <circle cy="-24" r="5" fill="#fff" />
+              </g>
+            </g>
+          </svg>
+          <div id="gmap"></div>
+        </div>
+        <a
+          id="vlink"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block mt-2 px-7 py-3 rounded-full bg-sunflower text-buttercream text-xs uppercase tracking-widest font-semibold hover:bg-espresso transition-colors"
+        >
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+
+    <footer
+      class="py-16 px-4 sm:px-8 border-t border-sunflower/25 bg-cream/70 text-center space-y-3"
+    >
+      <p
+        class="font-script text-4xl sm:text-5xl text-sunflowerDark whitespace-nowrap"
+      >
+        Macklin & Kathleen
+      </p>
+      <p class="text-xs uppercase tracking-widestPlus text-muted">
+        15 • 05 • 2027 — Dalaguete, Cebu
+      </p>
+    </footer>
+
+    <script>
+      // Hosted MP3 inside ./gallery/ (no Web Audio oscillator/hum fallback)
+      const WEDDING_AUDIO_URL =
+        "./gallery/atlasaudio-wedding-cinematic-648364.mp3";
+
+      document.addEventListener("DOMContentLoaded", () => {
+        lucide.createIcons();
+        gsap.registerPlugin(ScrollTrigger);
+
+        const prefersReduced = matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        gsap.set(".hero-stagger", {
+          opacity: prefersReduced ? 1 : 0,
+          y: prefersReduced ? 0 : 28,
+        });
+
+        (function buildSunflowerModel() {
+          let h = "";
+          const ring = (n, rx, ry, y, fill, rot) => {
+            let o = "";
+            for (let i = 0; i < n; i++) {
+              o += `<ellipse cx="0" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" transform="rotate(${(i * 360) / n + rot})"/>`;
+            }
+            return o;
+          };
+          h +=
+            ring(18, 10, 34, -62, "#D9A32A", 0) +
+            ring(18, 10, 34, -60, "#FFC74D", 10) +
+            ring(14, 8, 24, -46, "#FFE082", 5);
+          h += '<circle r="44" fill="#4A2A10"/><circle r="34" fill="#5E3815"/>';
+          for (let i = 1; i < 150; i++) {
+            const a = i * 2.39996;
+            const r = 3.1 * Math.sqrt(i);
+            if (r < 41) {
+              h += `<circle cx="${(r * Math.cos(a)).toFixed(1)}" cy="${(r * Math.sin(a)).toFixed(1)}" r="1.5" fill="${i % 3 ? "#2E1807" : "#8A5A22"}"/>`;
+            }
+          }
+          document.querySelectorAll("svg.sf").forEach((e) => {
+            e.innerHTML = h;
+          });
+
+          const sealSvg = document.querySelector("#open-envelope-btn svg");
+          if (sealSvg) {
+            sealSvg.insertAdjacentHTML(
+              "beforeend",
+              '<text x="0" y="7" text-anchor="middle" dominant-baseline="central" font-family="Great Vibes,cursive" font-size="25" fill="#F3DE9C">M&K</text>',
+            );
+          }
+        })();
+
+        // Audio controller: MP3 only
+        const audioEl = document.getElementById("wedding-audio");
+        const soundToggleBtn = document.getElementById("sound-toggle-btn");
+        let isMuted = false;
+
+        audioEl.src = WEDDING_AUDIO_URL;
+        audioEl.volume = 0.65;
+
+        function renderSoundIcon() {
+          const mutedState = isMuted || audioEl.paused;
+          soundToggleBtn.innerHTML = `<i data-lucide="${mutedState ? "volume-x" : "volume-2"}" class="w-4 h-4"></i>`;
+          lucide.createIcons();
+        }
+
+        async function startOpeningAudio() {
+          try {
+            audioEl.muted = false;
+            isMuted = false;
+            await audioEl.play();
+          } catch (err) {
+            console.warn(
+              "Wedding audio failed to play:",
+              WEDDING_AUDIO_URL,
+              err,
+            );
+          } finally {
+            renderSoundIcon();
+          }
+        }
+
+        soundToggleBtn?.addEventListener("click", async () => {
+          if (audioEl.paused) {
+            await startOpeningAudio();
+            return;
+          }
+          isMuted = !isMuted;
+          audioEl.muted = isMuted;
+          renderSoundIcon();
+        });
+
+        // Envelope & petals
+        const envelopeOverlay = document.getElementById("envelope-overlay");
+        const openEnvelopeBtn = document.getElementById("open-envelope-btn");
+        const bodyRoot = document.getElementById("body-root");
+        const navbar = document.getElementById("navbar");
+        const petalsContainer = document.getElementById("petals-container");
+
+        function startFloatingPetals() {
+          if (prefersReduced || !petalsContainer) return;
+          const colors = ["#F2C94C", "#EAB308", "#F7E29C", "#D99B26"];
+          for (let i = 0; i < 16; i++) {
+            const petal = document.createElement("div");
+            petal.className = "sunflower-petal";
+            const size = 10 + Math.random() * 14;
+            petal.innerHTML = `<svg width="${size}" height="${size * 1.6}" viewBox="0 0 12 20" fill="${colors[i % colors.length]}"><ellipse cx="6" cy="10" rx="5" ry="9"/></svg>`;
+            petal.style.left = `${Math.random() * 100}vw`;
+            petalsContainer.appendChild(petal);
+            gsap.to(petal, {
+              y: window.innerHeight + 80,
+              x: `+=${(Math.random() - 0.5) * 140}`,
+              rotation: Math.random() * 360,
+              opacity: 0.65,
+              duration: 9 + Math.random() * 10,
+              delay: Math.random() * 6,
+              repeat: -1,
+              ease: "sine.inOut",
+            });
+          }
+        }
+
+        openEnvelopeBtn.addEventListener("click", () => {
+          startOpeningAudio();
+          envelopeOverlay.classList.add("opened");
+          bodyRoot.classList.remove("overflow-hidden");
+          navbar.classList.remove("opacity-0", "-translate-y-4");
+          gsap.to(".hero-stagger", {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            stagger: 0.1,
+            ease: "power3.out",
+            delay: 0.25,
+          });
+          ScrollTrigger.refresh();
+          startFloatingPetals();
+          setTimeout(() => {
+            envelopeOverlay.style.display = "none";
+          }, 1250);
+        });
+
+        // Countdown
+        const targetDate = new Date("2027-05-15T15:00:00+08:00").getTime();
+        const updateCountdown = () => {
+          const diff = Math.max(0, targetDate - Date.now());
+          const pad = (n) => String(n).padStart(2, "0");
+          document.getElementById("cd-days").textContent = pad(
+            Math.floor(diff / 864e5),
+          );
+          document.getElementById("cd-hours").textContent = pad(
+            Math.floor((diff % 864e5) / 36e5),
+          );
+          document.getElementById("cd-minutes").textContent = pad(
+            Math.floor((diff % 36e5) / 6e4),
+          );
+          document.getElementById("cd-seconds").textContent = pad(
+            Math.floor((diff % 6e4) / 1e3),
+          );
+        };
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // GSAP ScrollTrigger
+        if (!prefersReduced) {
+          gsap.to("#hero-parallax-img", {
+            yPercent: 14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+          gsap.utils.toArray(".parallax-img").forEach((img) => {
+            gsap.to(img, {
+              yPercent: -8,
+              ease: "none",
+              scrollTrigger: {
+                trigger: img.parentElement,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            });
+          });
+          gsap.utils.toArray(".reveal-up").forEach((el) => {
+            gsap.from(el, {
+              y: 28,
+              opacity: 0,
+              duration: 0.75,
+              ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            });
+          });
+          if (document.getElementById("timeline-progress")) {
+            gsap.to("#timeline-progress", {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#timeline-container",
+                start: "top 75%",
+                end: "bottom 65%",
+                scrub: true,
+              },
+            });
+          }
+        }
+
+        // Swatches & copy
+        const swatchLabel = document.getElementById("swatch-label");
+        document.querySelectorAll(".swatch-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            swatchLabel.textContent = btn.dataset.colorName;
+            document
+              .querySelectorAll(".swatch-btn span:first-child")
+              .forEach((s) =>
+                s.classList.remove(
+                  "ring-2",
+                  "ring-offset-2",
+                  "ring-offset-cream",
+                  "ring-espresso/50",
+                ),
+              );
+            btn
+              .querySelector("span:first-child")
+              .classList.add(
+                "ring-2",
+                "ring-offset-2",
+                "ring-offset-cream",
+                "ring-espresso/50",
+              );
+          });
+        });
+
+        document
+          .getElementById("copy-account-btn")
+          ?.addEventListener("click", (e) => {
+            const txt = document
+              .getElementById("gift-account-num")
+              .textContent.trim();
+            navigator.clipboard?.writeText(txt).catch(() => {});
+            e.currentTarget.textContent = "Copied!";
+            setTimeout(() => {
+              e.currentTarget.textContent = "Copy";
+            }, 2000);
+          });
+
+        // Gallery: GSAP Automatic 3D Coverflow Carousel (Stock photos + smooth fast auto-play)
+        const GALLERY = [
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1000&q=85",
+          "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=85",
+        ];
+        const PAL = [
+          "#f2b84b",
+          "#8db36b",
+          "#e0a33b",
+          "#c99a1e",
+          "#e8933f",
+          "#b7d36e",
+        ];
+        const pics = document.getElementById("pics");
+        const dotsContainer = document.getElementById("cfDots");
+        const prevBtn = document.getElementById("cfPrev");
+        const nextBtn = document.getElementById("cfNext");
+        const lb = document.getElementById("lb");
+        const lbimg = document.getElementById("lbimg");
+
+        const slideSources = GALLERY.map(
+          (p, i) =>
+            p ||
+            "data:image/svg+xml," +
+              encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100"><rect width="900" height="1100" fill="${PAL[i % 6]}"/><text x="450" y="565" text-anchor="middle" font-family="Georgia" font-size="52" fill="#4a3410">PHOTO ${i + 1}</text></svg>`,
+              ),
+        );
+
+        const slides = slideSources.map((src, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "coverflow-slide";
+          b.style.backgroundImage = `url("${src}")`;
+          b.setAttribute("aria-label", `Engagement photo ${i + 1}`);
+          pics.append(b);
+          return b;
+        });
+
+        const dots = slideSources.map((_, i) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "cf-dot";
+          dot.setAttribute("aria-label", `Go to photo ${i + 1}`);
+          dot.addEventListener("click", () => {
+            goTo(i);
+            restartAuto();
+          });
+          dotsContainer.append(dot);
+          return dot;
+        });
+
+        let activeIndex = 0;
+        let autoTimer = null;
+        let startX = 0;
+        const AUTO_DELAY = 2000;
+        const total = slides.length;
+
+        function getCircularOffset(index, current) {
+          let diff = index - current;
+          if (diff > total / 2) diff -= total;
+          if (diff < -total / 2) diff += total;
+          return diff;
+        }
+
+        function layoutCoverflow(duration = 0.65) {
+          const isMobile = window.innerWidth < 640;
+          const xStep = isMobile ? 120 : 210;
+          const zStep = isMobile ? 110 : 170;
+
+          slides.forEach((slide, i) => {
+            const offset = getCircularOffset(i, activeIndex);
+            const absOffset = Math.abs(offset);
+            const isVisible = absOffset <= 2;
+
+            const x = offset * xStep;
+            const z = -absOffset * zStep;
+            const rotateY = offset === 0 ? 0 : offset > 0 ? -32 : 32;
+            const scale =
+              offset === 0 ? 1 : Math.max(0.68, 1 - absOffset * 0.16);
+            const opacity = isVisible
+              ? offset === 0
+                ? 1
+                : Math.max(0.35, 0.78 - (absOffset - 1) * 0.3)
+              : 0;
+
+            slide.style.zIndex = String(100 - absOffset);
+
+            gsap.to(slide, {
+              xPercent: -50,
+              yPercent: -50,
+              x,
+              z,
+              rotationY: rotateY,
+              scale,
+              autoAlpha: opacity,
+              duration: prefersReduced ? 0 : duration,
+              ease: "power2.inOut",
+              overwrite: "auto",
+            });
+          });
+
+          dots.forEach((dot, i) => {
+            dot.classList.toggle("is-active", i === activeIndex);
+          });
+        }
+
+        function goTo(index) {
+          activeIndex = (index + total) % total;
+          layoutCoverflow(0.65);
+        }
+
+        function stopAuto() {
+          if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+          }
+        }
+
+        function startAuto() {
+          if (prefersReduced || total <= 1) return;
+          stopAuto();
+          autoTimer = setInterval(() => goTo(activeIndex + 1), AUTO_DELAY);
+        }
+
+        function restartAuto() {
+          stopAuto();
+          startAuto();
+        }
+
+        slides.forEach((slide, i) => {
+          slide.addEventListener("click", () => {
+            if (i === activeIndex) {
+              lbimg.src = slideSources[i];
+              lbimg.alt = `Engagement photo ${i + 1}`;
+              lb.showModal();
+              stopAuto();
+            } else {
+              goTo(i);
+              restartAuto();
+            }
+          });
+        });
+
+        prevBtn.addEventListener("click", () => {
+          goTo(activeIndex - 1);
+          restartAuto();
+        });
+        nextBtn.addEventListener("click", () => {
+          goTo(activeIndex + 1);
+          restartAuto();
+        });
+
+        pics.addEventListener("mouseenter", stopAuto);
+        pics.addEventListener("mouseleave", startAuto);
+
+        pics.addEventListener(
+          "touchstart",
+          (e) => {
+            startX = e.touches[0].clientX;
+            stopAuto();
+          },
+          { passive: true },
+        );
+        pics.addEventListener(
+          "touchend",
+          (e) => {
+            const delta = e.changedTouches[0].clientX - startX;
+            if (Math.abs(delta) > 40) {
+              goTo(delta < 0 ? activeIndex + 1 : activeIndex - 1);
+            }
+            startAuto();
+          },
+          { passive: true },
+        );
+
+        window.addEventListener("resize", () => layoutCoverflow(0.25));
+
+        lb.onclick = () => lb.close();
+        lb.addEventListener("close", startAuto);
+
+        layoutCoverflow(0);
+        startAuto();
+
+        // Venue modal + MapLibre
+        const VENUES = {
+          church: {
+            t: "Wedding Ceremony",
+            n: "San Guillermo de Aquitania Church",
+            w: "Saturday, 15 May 2027 · 3:00 PM",
+            url: "https://maps.app.goo.gl/S6RMEiNiEe2QQUR48",
+            coords: [123.535446, 9.7625728],
+          },
+          reception: {
+            t: "Reception",
+            n: "Poblacion, Dalaguete",
+            w: "Saturday, 15 May 2027 · 5:00 PM",
+            url: "https://maps.app.goo.gl/NhmVwGfYvKvgBXzm9",
+            coords: [123.5328997, 9.7638608],
+          },
+        };
+        const modal = document.getElementById("venue");
+        let map, marker, mapLib;
+        async function showMap(key) {
+          try {
+            if (!mapLib) {
+              const css = document.createElement("link");
+              css.rel = "stylesheet";
+              css.href =
+                "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css";
+              document.head.append(css);
+              mapLib = new Promise((ok, no) => {
+                const s = document.createElement("script");
+                s.src =
+                  "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js";
+                s.onload = ok;
+                s.onerror = no;
+                document.head.append(s);
+              });
+            }
+            await mapLib;
+            const box = document.getElementById("gmap");
+            if (!map) {
+              map = new maplibregl.Map({
+                container: box,
+                style:
+                  "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+                center: VENUES[key].coords,
+                zoom: 14,
+              });
+              marker = new maplibregl.Marker({ color: "#c99a1e" })
+                .setLngLat(VENUES[key].coords)
+                .addTo(map);
+              map.on("load", () => {
+                box.style.opacity = 1;
+              });
+            }
+            map.resize();
+            marker.setLngLat(VENUES[key].coords);
+            map.flyTo({ center: VENUES[key].coords, zoom: 14 });
+          } catch (_) {}
+        }
+        document.querySelectorAll(".vcard").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const v = VENUES[btn.dataset.v];
+            document.getElementById("vtitle").textContent = v.t;
+            document.getElementById("vname").textContent = v.n;
+            document.getElementById("vwhen").textContent = v.w;
+            document.getElementById("vlink").href = v.url;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            showMap(btn.dataset.v);
+          });
+        });
+        const closeVenue = () => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        };
+        document.getElementById("vclose").onclick = closeVenue;
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeVenue();
+        });
+
+        // Apps Script backend
+        const run = (fn, arg) =>
+          new Promise((ok, no) => {
+            if (!window.google?.script)
+              return no(new Error("Open through Apps Script web app"));
+            google.script.run
+              .withSuccessHandler(ok)
+              .withFailureHandler(no)
+              [fn](arg);
+          });
+        window.saveDoc = (col, data) => run("save", { col, ...data });
+
+        // RSVP
+        const rsvpForm = document.getElementById("rsvp-form");
+        const detailsFields = document.getElementById("guest-details-fields");
+        document.querySelectorAll('input[name="att"]').forEach((r) => {
+          r.addEventListener("change", () => {
+            const off = r.value === "no";
+            detailsFields.style.opacity = off ? "0.45" : "1";
+            detailsFields.style.pointerEvents = off ? "none" : "auto";
+          });
+        });
+        rsvpForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = document.getElementById("guest-name").value.trim();
+          const email = document.getElementById("guest-email").value.trim();
+          const att = document.querySelector(
+            'input[name="att"]:checked',
+          )?.value;
+          const msg = document.getElementById("rsvp-msg");
+          if (!name || !att) {
+            msg.textContent = "Please add your name and RSVP response.";
+            return;
+          }
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            msg.textContent = "Please enter a valid email address.";
+            return;
+          }
+          const yes = att === "yes";
+          const btn = document.getElementById("send-rsvp");
+          btn.disabled = true;
+          msg.textContent = "Sending…";
+          try {
+            await window.saveDoc("rsvps", {
+              name: name.slice(0, 80),
+              email: email.slice(0, 120),
+              attending: yes,
+              guests: yes ? +document.getElementById("guest-count").value : 0,
+              meal: yes ? document.getElementById("guest-meal").value : "",
+            });
+            rsvpForm.classList.add("hidden");
+            document.getElementById("confirm-title").textContent = yes
+              ? `We can’t wait, ${name.split(" ")[0]}!`
+              : `We’ll miss you, ${name.split(" ")[0]}`;
+            document.getElementById("confirm-subtitle").textContent =
+              "Your RSVP has been recorded.";
+            document
+              .getElementById("rsvp-confirmation")
+              .classList.remove("hidden");
+          } catch (_) {
+            msg.textContent =
+              "Could not send RSVP right now. Please try again.";
+          } finally {
+            btn.disabled = false;
+          }
+        });
+        document
+          .getElementById("reset-rsvp-btn")
+          .addEventListener("click", () => {
+            rsvpForm.reset();
+            document.getElementById("rsvp-msg").textContent = "";
+            document
+              .getElementById("rsvp-confirmation")
+              .classList.add("hidden");
+            rsvpForm.classList.remove("hidden");
+          });
+
+        // Guestbook
+        const wall = document.getElementById("wishes-wall");
+        function loadMessages() {
+          run("messages")
+            .then((list) => {
+              if (!list?.length) return;
+              wall.replaceChildren(
+                ...list.map((m) => {
+                  const card = document.createElement("article");
+                  card.className =
+                    "p-6 rounded-2xl bg-buttercream/[0.08] border border-butter/20 space-y-3";
+                  const p = document.createElement("p");
+                  p.className = "font-serif italic text-xl text-buttercream/95";
+                  p.textContent = `“${m.message}”`;
+                  const b = document.createElement("div");
+                  b.className = "text-xs uppercase tracking-widest text-butter";
+                  b.textContent = m.name;
+                  card.append(p, b);
+                  return card;
+                }),
+              );
+            })
+            .catch(() => {});
+        }
+        loadMessages();
+
+        document
+          .getElementById("love-message-form")
+          .addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const name = document.getElementById("love-msg-name").value.trim();
+            const message = document
+              .getElementById("love-msg-text")
+              .value.trim();
+            const fb = document.getElementById("love-msg-feedback");
+            if (!name || !message) return;
+            fb.textContent = "Posting…";
+            try {
+              await window.saveDoc("wishes", { name, message });
+              e.target.reset();
+              fb.textContent = "Posted. Thank you!";
+              loadMessages();
+            } catch (_) {
+              fb.textContent = "Could not post right now.";
+            }
+          });
+
+        // FAQ
+        document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+          trigger.addEventListener("click", () => {
+            const item = trigger.closest(".faq-item");
+            const wasActive = item.classList.contains("active");
+            document
+              .querySelectorAll(".faq-item")
+              .forEach((el) => el.classList.remove("active"));
+            if (!wasActive) item.classList.add("active");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
