@@ -1417,99 +1417,38 @@
                 id="guest-details-fields"
                 class="space-y-2 transition-opacity"
               >
-                <div class="flex items-center justify-between gap-2">
-                  <span
-                    class="text-xs uppercase tracking-widest text-espresso/80 font-medium"
-                    >Seats Reserved</span
-                  >
-                  <span
-                    id="seat-label"
-                    class="font-serif italic text-sm text-sunflowerDark"
-                    >Just me (1 seat)</span
-                  >
-                </div>
-                <input type="hidden" id="guest-count" value="1" />
-                <div class="grid grid-cols-5 gap-2">
-                  <button
-                    type="button"
-                    data-seats="1"
-                    data-seat-label="Just me (1 seat)"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower bg-sunflower text-buttercream text-sm font-semibold transition-all cursor-pointer"
-                  >
-                    1
-                  </button>
-                  <button
-                    type="button"
-                    data-seats="2"
-                    data-seat-label="Party of 2"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
-                  >
-                    2
-                  </button>
-                  <button
-                    type="button"
-                    data-seats="3"
-                    data-seat-label="Party of 3"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
-                  >
-                    3
-                  </button>
-                  <button
-                    type="button"
-                    data-seats="4"
-                    data-seat-label="Party of 4"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
-                  >
-                    4
-                  </button>
-                  <button
-                    type="button"
-                    data-seats="5"
-                    data-seat-label="Party of 5"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
-                  >
-                    5
-                  </button>
-                  <button
-                    type="button"
-                    data-seats="6"
-                    data-seat-label="Party of 6"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
-                  >
-                    6
-                  </button>
-                  <button
-                    type="button"
-                    data-seats="7"
-                    data-seat-label="Party of 7"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
-                  >
-                    7
-                  </button>
-                  <button
-                    type="button"
-                    data-seats="8"
-                    data-seat-label="Party of 8"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
-                  >
-                    8
-                  </button>
-                  <button
-                    type="button"
-                    data-seats="9"
-                    data-seat-label="Party of 9"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
-                  >
-                    9
-                  </button>
-                  <button
-                    type="button"
-                    data-seats="10"
-                    data-seat-label="Party of 10"
-                    class="seat-btn py-2.5 rounded-xl border border-sunflower/30 bg-cream/60 text-espresso text-sm font-medium hover:border-sunflower transition-all cursor-pointer"
-                  >
-                    10
-                  </button>
+                <span
+                  class="block text-xs uppercase tracking-widest text-espresso/80 font-medium"
+                  >Are you willing to become a Principal Sponsor?</span
+                >
+                <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                  <label class="cursor-pointer block h-full">
+                    <input
+                      type="radio"
+                      name="sponsor"
+                      value="yes"
+                      class="peer sr-only"
+                    />
+                    <div
+                      class="h-full min-h-[50px] px-2.5 py-3 flex items-center justify-center rounded-xl border border-sunflower/30 bg-cream/60 text-center text-xs sm:text-sm font-medium leading-tight text-muted peer-checked:bg-sunflower peer-checked:text-buttercream peer-checked:border-sunflower transition-all"
+                    >
+                      Yes, I'd be honored
+                    </div>
+                  </label>
+                  <label class="cursor-pointer block h-full">
+                    <input
+                      type="radio"
+                      name="sponsor"
+                      value="no"
+                      checked
+                      class="peer sr-only"
+                    />
+                    <div
+                      class="h-full min-h-[50px] px-2.5 py-3 flex items-center justify-center rounded-xl border border-sunflower/30 bg-cream/60 text-center text-xs sm:text-sm font-medium leading-tight text-muted peer-checked:bg-espresso peer-checked:text-butter peer-checked:border-espresso transition-all"
+                    >
+                      No, thank you
+                    </div>
+                  </label>
                 </div>
               </div>
 
@@ -2350,33 +2289,6 @@
         };
         window.saveDoc = (col, data) => run("save", { col, ...data });
 
-        // Seat selector buttons
-        const seatInput = document.getElementById("guest-count");
-        const seatLabel = document.getElementById("seat-label");
-        const seatBtns = document.querySelectorAll(".seat-btn");
-
-        function setSeats(value) {
-          seatInput.value = String(value);
-          seatBtns.forEach((b) => {
-            const active = b.dataset.seats === String(value);
-            b.classList.toggle("bg-sunflower", active);
-            b.classList.toggle("border-sunflower", active);
-            b.classList.toggle("text-buttercream", active);
-            b.classList.toggle("font-semibold", active);
-            b.classList.toggle("bg-cream/60", !active);
-            b.classList.toggle("border-sunflower/30", !active);
-            b.classList.toggle("text-espresso", !active);
-            b.classList.toggle("font-medium", !active);
-            if (active && seatLabel) {
-              seatLabel.textContent = b.dataset.seatLabel;
-            }
-          });
-        }
-
-        seatBtns.forEach((btn) => {
-          btn.addEventListener("click", () => setSeats(btn.dataset.seats));
-        });
-
         // RSVP
         const rsvpForm = document.getElementById("rsvp-form");
         const detailsFields = document.getElementById("guest-details-fields");
@@ -2393,6 +2305,9 @@
           const email = document.getElementById("guest-email").value.trim();
           const att = document.querySelector(
             'input[name="att"]:checked',
+          )?.value;
+          const sponsor = document.querySelector(
+            'input[name="sponsor"]:checked',
           )?.value;
           const msg = document.getElementById("rsvp-msg");
           if (!name || !att) {
@@ -2412,7 +2327,7 @@
               name: name.slice(0, 80),
               email: email.slice(0, 120),
               attending: yes,
-              guests: yes ? +seatInput.value : 0,
+              principalSponsor: yes ? sponsor === "yes" : false,
             });
             rsvpForm.classList.add("hidden");
             document.getElementById("confirm-title").textContent = yes
@@ -2434,7 +2349,6 @@
           .getElementById("reset-rsvp-btn")
           .addEventListener("click", () => {
             rsvpForm.reset();
-            setSeats(1);
             detailsFields.style.opacity = "1";
             detailsFields.style.pointerEvents = "auto";
             document.getElementById("rsvp-msg").textContent = "";
